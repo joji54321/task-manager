@@ -1,0 +1,1106 @@
+basePath: /api/v1
+definitions:
+  dto.CreateTaskCommentRequest:
+    properties:
+      body:
+        example: Deployment checklist is ready
+        type: string
+    type: object
+  dto.CreateTaskRequest:
+    properties:
+      assignee_id:
+        example: 2
+        type: integer
+      description:
+        example: Check migrations and deploy API
+        type: string
+      due_at:
+        example: "2026-08-10T18:00:00Z"
+        type: string
+      priority:
+        enum:
+        - low
+        - medium
+        - high
+        example: medium
+        type: string
+      status:
+        enum:
+        - todo
+        - in_progress
+        - done
+        - cancelled
+        example: todo
+        type: string
+      team_id:
+        example: 1
+        type: integer
+      title:
+        example: Prepare release
+        type: string
+    type: object
+  dto.CreateTeamRequest:
+    properties:
+      description:
+        example: Backend development team
+        type: string
+      name:
+        example: Backend
+        type: string
+    type: object
+  dto.ErrorResponse:
+    properties:
+      error:
+        example: invalid request
+        type: string
+    type: object
+  dto.HealthResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+  dto.InvalidAssigneeTaskListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/dto.InvalidAssigneeTaskResponse'
+        type: array
+    type: object
+  dto.InvalidAssigneeTaskResponse:
+    properties:
+      assignee_id:
+        example: 9
+        type: integer
+      task_id:
+        example: 1
+        type: integer
+      team_id:
+        example: 1
+        type: integer
+      title:
+        example: Prepare release
+        type: string
+    type: object
+  dto.InviteTeamMemberRequest:
+    properties:
+      role:
+        enum:
+        - owner
+        - admin
+        - member
+        example: member
+        type: string
+      user_id:
+        example: 2
+        type: integer
+    type: object
+  dto.LoginRequest:
+    properties:
+      password:
+        example: secret123
+        type: string
+      username:
+        example: ivan
+        type: string
+    type: object
+  dto.LogoutRequest:
+    properties:
+      refresh_token:
+        example: 9f6fd8f0-9b4f-4e2f-9d98-91db1d85a0d1
+        type: string
+    type: object
+  dto.RefreshRequest:
+    properties:
+      refresh_token:
+        example: 9f6fd8f0-9b4f-4e2f-9d98-91db1d85a0d1
+        type: string
+    type: object
+  dto.RegisterRequest:
+    properties:
+      email:
+        example: ivan@example.com
+        type: string
+      password:
+        example: secret123
+        type: string
+      username:
+        example: ivan
+        type: string
+    type: object
+  dto.TaskCommentListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/dto.TaskCommentResponse'
+        type: array
+    type: object
+  dto.TaskCommentResponse:
+    properties:
+      body:
+        example: Deployment checklist is ready
+        type: string
+      created_at:
+        example: "2026-08-03T12:00:00Z"
+        type: string
+      id:
+        example: 1
+        type: integer
+      task_id:
+        example: 1
+        type: integer
+      user_id:
+        example: 1
+        type: integer
+    type: object
+  dto.TaskHistoryListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/dto.TaskHistoryResponse'
+        type: array
+    type: object
+  dto.TaskHistoryResponse:
+    properties:
+      created_at:
+        example: "2026-08-03T12:00:00Z"
+        type: string
+      field:
+        example: status
+        type: string
+      id:
+        example: 1
+        type: integer
+      new_value:
+        example: in_progress
+        type: string
+      old_value:
+        example: todo
+        type: string
+      task_id:
+        example: 1
+        type: integer
+      user_id:
+        example: 1
+        type: integer
+    type: object
+  dto.TaskListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/dto.TaskResponse'
+        type: array
+    type: object
+  dto.TaskResponse:
+    properties:
+      assignee_id:
+        example: 2
+        type: integer
+      completed_at:
+        example: "2026-08-10T17:30:00Z"
+        type: string
+      created_at:
+        example: "2026-08-03T12:00:00Z"
+        type: string
+      created_by:
+        example: 1
+        type: integer
+      description:
+        example: Check migrations and deploy API
+        type: string
+      due_at:
+        example: "2026-08-10T18:00:00Z"
+        type: string
+      id:
+        example: 1
+        type: integer
+      priority:
+        enum:
+        - low
+        - medium
+        - high
+        example: medium
+        type: string
+      status:
+        enum:
+        - todo
+        - in_progress
+        - done
+        - cancelled
+        example: todo
+        type: string
+      team_id:
+        example: 1
+        type: integer
+      title:
+        example: Prepare release
+        type: string
+      updated_at:
+        example: "2026-08-03T12:00:00Z"
+        type: string
+    type: object
+  dto.TeamListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/dto.TeamResponse'
+        type: array
+    type: object
+  dto.TeamMemberResponse:
+    properties:
+      created_at:
+        example: "2026-08-03T12:00:00Z"
+        type: string
+      id:
+        example: 1
+        type: integer
+      invited_by:
+        example: 1
+        type: integer
+      role:
+        enum:
+        - owner
+        - admin
+        - member
+        example: member
+        type: string
+      team_id:
+        example: 1
+        type: integer
+      updated_at:
+        example: "2026-08-03T12:00:00Z"
+        type: string
+      user_id:
+        example: 2
+        type: integer
+    type: object
+  dto.TeamResponse:
+    properties:
+      created_at:
+        example: "2026-08-03T12:00:00Z"
+        type: string
+      created_by:
+        example: 1
+        type: integer
+      description:
+        example: Backend development team
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Backend
+        type: string
+      updated_at:
+        example: "2026-08-03T12:00:00Z"
+        type: string
+    type: object
+  dto.TeamStatsListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/dto.TeamStatsResponse'
+        type: array
+    type: object
+  dto.TeamStatsResponse:
+    properties:
+      done_tasks_last_7d:
+        example: 12
+        type: integer
+      members_count:
+        example: 5
+        type: integer
+      team_id:
+        example: 1
+        type: integer
+      team_name:
+        example: Backend
+        type: string
+    type: object
+  dto.TeamTopCreatorListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/dto.TeamTopCreatorResponse'
+        type: array
+    type: object
+  dto.TeamTopCreatorResponse:
+    properties:
+      created_tasks:
+        example: 7
+        type: integer
+      position:
+        example: 1
+        type: integer
+      team_id:
+        example: 1
+        type: integer
+      team_name:
+        example: Backend
+        type: string
+      user_id:
+        example: 1
+        type: integer
+      username:
+        example: ivan
+        type: string
+    type: object
+  dto.TokenPairResponse:
+    properties:
+      access_token:
+        example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        type: string
+      refresh_token:
+        example: 9f6fd8f0-9b4f-4e2f-9d98-91db1d85a0d1
+        type: string
+    type: object
+  dto.UpdateTaskRequest:
+    properties:
+      assignee_id:
+        example: 2
+        type: integer
+      description:
+        example: Check migrations, deploy API and smoke test
+        type: string
+      due_at:
+        example: "2026-08-10T18:00:00Z"
+        type: string
+      priority:
+        enum:
+        - low
+        - medium
+        - high
+        example: high
+        type: string
+      status:
+        enum:
+        - todo
+        - in_progress
+        - done
+        - cancelled
+        example: in_progress
+        type: string
+      title:
+        example: Prepare release
+        type: string
+    type: object
+  dto.UserResponse:
+    properties:
+      created_at:
+        example: "2026-08-03T12:00:00Z"
+        type: string
+      email:
+        example: ivan@example.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      updated_at:
+        example: "2026-08-03T12:00:00Z"
+        type: string
+      username:
+        example: ivan
+        type: string
+    type: object
+info:
+  contact: {}
+  description: Task manager REST API.
+  title: Task Manager API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.HealthResponse'
+      summary: Health check
+      tags:
+      - system
+  /login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: login payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TokenPairResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Login user
+      tags:
+      - auth
+  /logout:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: logout payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LogoutRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Logout user
+      tags:
+      - auth
+  /metrics:
+    get:
+      produces:
+      - text/plain
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Prometheus metrics
+      tags:
+      - system
+  /refresh:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: refresh payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RefreshRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TokenPairResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Refresh token pair
+      tags:
+      - auth
+  /register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: register payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.UserResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Register user
+      tags:
+      - auth
+  /reports/invalid-assignees:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.InvalidAssigneeTaskListResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Find tasks with invalid assignees
+      tags:
+      - reports
+  /reports/team-stats:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TeamStatsListResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get team stats report
+      tags:
+      - reports
+  /reports/top-task-creators:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TeamTopCreatorListResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get top task creators by team report
+      tags:
+      - reports
+  /tasks:
+    get:
+      parameters:
+      - description: team id
+        in: query
+        name: team_id
+        required: true
+        type: integer
+      - description: todo, in_progress, done, cancelled
+        in: query
+        name: status
+        type: string
+      - description: assignee id
+        in: query
+        name: assignee_id
+        type: integer
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TaskListResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List tasks
+      tags:
+      - tasks
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: task payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.TaskResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create task
+      tags:
+      - tasks
+  /tasks/{id}:
+    get:
+      parameters:
+      - description: task id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TaskResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get task
+      tags:
+      - tasks
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: task id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: task payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TaskResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update task
+      tags:
+      - tasks
+  /tasks/{id}/comments:
+    get:
+      parameters:
+      - description: task id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TaskCommentListResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List task comments
+      tags:
+      - tasks
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: task id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: comment payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateTaskCommentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.TaskCommentResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Add task comment
+      tags:
+      - tasks
+  /tasks/{id}/history:
+    get:
+      parameters:
+      - description: task id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TaskHistoryListResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List task history
+      tags:
+      - tasks
+  /teams:
+    get:
+      parameters:
+      - description: limit
+        in: query
+        name: limit
+        type: integer
+      - description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TeamListResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List user teams
+      tags:
+      - teams
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: team payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateTeamRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.TeamResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create team
+      tags:
+      - teams
+  /teams/{id}:
+    get:
+      parameters:
+      - description: team id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TeamResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get team
+      tags:
+      - teams
+  /teams/{id}/invite:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: team id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: invite payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.InviteTeamMemberRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.TeamMemberResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Invite user to team
+      tags:
+      - teams
+securityDefinitions:
+  BearerAuth:
+    description: Use "Bearer {access_token}".
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

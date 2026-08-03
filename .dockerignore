@@ -1,0 +1,15 @@
+.git
+.idea
+.vscode
+
+.env
+tmp
+dist
+bin
+
+*.log
+*.test
+coverage.out
+
+mysql_data
+redis_data

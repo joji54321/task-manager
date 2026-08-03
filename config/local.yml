@@ -1,0 +1,43 @@
+env: dev
+
+http_server:
+  host: 0.0.0.0
+  port: 8080
+  access_log: true
+  read_header_timeout_seconds: 5
+  shutdown_timeout_seconds: 10
+
+mysql:
+  host: localhost
+  port: 3306
+  user: root
+  password: root
+  name: taskmanager
+  max_open_conns: 20
+  max_idle_conns: 10
+
+redis:
+  host: localhost
+  port: 6379
+  password: ""
+  db: 0
+  key_prefix: taskmanager
+  team_tasks_ttl_seconds: 300
+
+auth:
+  jwt_secret: local-dev-secret
+  access_token_ttl_minutes: 15
+  refresh_token_ttl_minutes: 43200
+
+rate_limit:
+  enabled: true
+  requests: 100
+  window_seconds: 60
+
+email:
+  enabled: true
+  failure_threshold: 3
+  open_timeout_seconds: 30
+
+logger:
+  level: -4
